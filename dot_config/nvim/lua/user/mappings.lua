@@ -99,7 +99,11 @@ local normal_mappings = {
 
   -- +AI
   { lhs = '<leader>ac', rhs = ":CodeCompanionChat<CR>", desc = "Open code companion chat"},
+  { lhs = '<leader>aa', rhs = ":lua require('codecompanion').ui.open_chats()<CR>", desc = "List chats"},
+  { lhs = '<leader>at', rhs = ":CodeCompanionChat Toggle<CR>", desc = "Toggle code companion chat"},
   { lhs = '<leader>ap', rhs = ":CodeCompanion <CR>", desc = "Open code companion prompt"},
+
+  { lhs = '<F1>',  rhs = '<nop>', opts = {silent = true}}
 }
 
 local visual_mappings = {

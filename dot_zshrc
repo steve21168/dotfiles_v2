@@ -1,5 +1,11 @@
+# OPENSPEC:START
+# OpenSpec shell completions configuration
+fpath=("/Users/stevengoodstein/.oh-my-zsh/custom/completions" $fpath)
+autoload -Uz compinit
+compinit
+# OPENSPEC:END
+
 export ZSH=/Users/$(whoami)/.oh-my-zsh
-export ZSH=/Users/stevengoodstein/.oh-my-zsh
 
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
 ZSH_THEME="oxide"
@@ -39,13 +45,16 @@ ZSH_THEME="oxide"
 # The optional three formats: "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
 # HIST_STAMPS="mm/dd/yyyy"
 
+ZVM_INIT_MODE=sourcing # needed for zsh-vi-mode to load keybindings early
+
 plugins=(
   zsh-syntax-highlighting
   zsh-autosuggestions
   git
   colored-man-pages
   web-search
-  vi-mode
+#   # vi-mode
+  zsh-vi-mode
 )
 
 source $ZSH/oh-my-zsh.sh
@@ -76,11 +85,14 @@ ssh-jenkins() {
   ssh -t sgoodstein@ssh1-den "ssh -t medallia@10.207.192.$1" 'sudo -u jenkins -i'
 }
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+if command -v fzf > /dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 
 export FZF_DEFAULT_COMMAND='ag --hidden -g .'
 
-source "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
+# [[ -f "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc" ]] && source "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
 source <(kubectl completion zsh)
 
 # PATH
@@ -99,3 +111,5 @@ export KEYTIMEOUT=1
 
 
 . $(brew --prefix asdf)/libexec/asdf.sh
+
+export NODE_EXTRA_CA_CERTS="/Users/stevengoodstein/Desktop/MedalliaCASB.pem"

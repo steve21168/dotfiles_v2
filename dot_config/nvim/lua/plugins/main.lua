@@ -19,6 +19,26 @@ return {
   },
 
   {
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    opts = {
+      scroll = { enabled = true },
+      words = { enabled = true },
+    },
+  },
+
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    config = function()
+      -- Disable entire built-in ftplugin mappings to avoid conflicts.
+      -- See https://github.com/neovim/neovim/tree/master/runtime/ftplugin for built-in ftplugins.
+      -- vim.g.no_plugin_maps = true
+    end
+  },
+
+  {
     "gaoDean/autolist.nvim",
     ft = { "markdown", "text", },
     config = function()
@@ -105,7 +125,19 @@ return {
         symbol = "│",
         options = { indent_at_cursor = false, try_as_border = true },
       })
-      require('mini.surround').setup()
+      require('mini.surround').setup(
+        {
+          mappings = {
+            update_n_lines = "",
+          },
+        }
+      )
+      local ai = require('mini.ai')
+      ai.setup({
+        custom_textobjects = {
+          F = ai.gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' }),
+        }
+      })
     end
   },
 
@@ -154,10 +186,6 @@ return {
       "nvim-treesitter/nvim-treesitter",
       "hrsh7th/nvim-cmp", -- Optional: For activating slash commands and variables in the chat buffer
       "nvim-telescope/telescope.nvim", -- Optional: For working with files with slash commands
-      {
-        "stevearc/dressing.nvim", -- Optional: Improves the default Neovim UI
-        opts = {},
-      },
     },
     opts = {
       strategies = {
@@ -185,7 +213,7 @@ return {
         command_palette = true, -- position the cmdline and popupmenu together
         long_message_to_split = true, -- long messages will be sent to a split
         inc_rename = false, -- enables an input dialog for inc-rename.nvim
-        lsp_doc_border = false, -- add a border to hover docs and signature help
+        lsp_doc_border = true, -- add a border to hover docs and signature help
       },
       routes = {
         {
@@ -202,7 +230,27 @@ return {
 
   {
     'stevearc/oil.nvim',
-    opts = {},
+    opts = {
+        keymaps = {
+          ["g?"] = { "actions.show_help", mode = "n" },
+          ["<CR>"] = "actions.select",
+          -- ["<C-s>"] = { "actions.select", opts = { vertical = true } },
+          -- ["<C-h>"] = { "actions.select", opts = { horizontal = true } },
+          ["<C-t>"] = { "actions.select", opts = { tab = true } },
+          ["<C-p>"] = "actions.preview",
+          ["<C-c>"] = { "actions.close", mode = "n" },
+          ["<C-r>"] = "actions.refresh", -- Changed from <C-l>
+          ["-"] = { "actions.parent", mode = "n" },
+          ["_"] = { "actions.open_cwd", mode = "n" },
+          ["`"] = { "actions.cd", mode = "n" },
+          ["~"] = { "actions.cd", opts = { scope = "tab" }, mode = "n" },
+          ["gs"] = { "actions.change_sort", mode = "n" },
+          ["gx"] = "actions.open_external",
+          ["g."] = { "actions.toggle_hidden", mode = "n" },
+          ["g\\"] = { "actions.toggle_trash", mode = "n" },
+        },
+        use_default_keymaps = false,
+    },
     dependencies = { { "echasnovski/mini.icons", opts = {} } },
   },
 
@@ -247,7 +295,11 @@ return {
     event = "BufEnter",
     opts = {
       git_services = {
-        ["github.medallia.com"] = "https://github.medallia.com/${owner}/${repository}/compare/${branch_name}?expand=1",
+        ["github.medallia.com"] = {
+          pull_request = "https://${host}/${owner}/${repository}/compare/${branch_name}?expand=1",
+          commit = "https://${host}/${owner}/${repository}/commit/${oid}",
+          tree = "https://${host}/${owner}/${repository}/tree/${branch_name}",
+        }
       }
     }
   },
@@ -281,7 +333,7 @@ return {
 
   'milkypostman/vim-togglelist',
 
-  { 'andymass/vim-matchup', event = "BufReadPost" },
+  -- { 'andymass/vim-matchup', event = "BufReadPost" },
 
   { 'kana/vim-textobj-line', dependencies = 'kana/vim-textobj-user' },
 
@@ -289,8 +341,6 @@ return {
     "iamcco/markdown-preview.nvim",
     ft = "markdown",
     cmd = "MarkdownPreview",
-    build = function()
-      vim.fn["mkdp#util#install"]()
-    end
+    build = ":call mkdp#util#install()",
   },
 }

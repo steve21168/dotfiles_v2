@@ -1,6 +1,5 @@
 return {
   'nvim-telescope/telescope.nvim',
-  version = '0.1.5',
   dependencies = {
     {'nvim-lua/plenary.nvim'},
     { "nvim-telescope/telescope-live-grep-args.nvim" },
@@ -8,12 +7,14 @@ return {
   },
   config = function()
     local telescope = require("telescope")
+    local builtins = telescope.builtins
     local lga_actions = require("telescope-live-grep-args.actions")
     local actions = require("telescope.actions")
     local custom_functions = require('user/custom_functions')
 
     telescope.setup {
       defaults = {
+        file_ignore_patterns = { "^.git/" },
         mappings = {
           i = {
             ["<C-h>"] = "which_key",
@@ -28,6 +29,11 @@ return {
         },
         preview = {
           treesitter = false,
+        }
+      },
+      pickers = {
+        find_files = {
+          hidden = true
         }
       },
       extensions = {

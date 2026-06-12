@@ -1,5 +1,6 @@
 return {
   "nvim-lualine/lualine.nvim",
+  dependencies = { "catppuccin" },
   config = function()
     require('lualine').setup {
       sections = {
@@ -11,7 +12,7 @@ return {
         lualine_z = {'location' }
       },
       options = {
-        theme = "catppuccin"
+        theme = "catppuccin-frappe"
       }
     }
   end

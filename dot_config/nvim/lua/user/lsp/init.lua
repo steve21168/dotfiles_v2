@@ -1,29 +1,30 @@
 -- Setup LSP
 require("mason").setup()
 
-local servers = { "lua_ls", "solargraph" , "eslint", "ts_ls", "gopls", "marksman" }
-local mason_servers = { "lua_ls", "eslint", "ts_ls", "gopls", "marksman" }
+local servers = { "lua_ls", "solargraph" , "eslint", "ts_ls", "gopls", "marksman", "jsonls" }
+local mason_servers = { "lua_ls", "eslint", "ts_ls", "gopls", "marksman", "jsonls" }
 
 require("mason-lspconfig").setup {
   ensure_installed = mason_servers
 }
 
-local lspconfig = require("lspconfig")
+local lspconfig = vim.lsp.config
 
 for _, server in pairs(servers) do
   local capabilities = vim.lsp.protocol.make_client_capabilities()
   local cmp_nvim_lsp = require("cmp_nvim_lsp")
   capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
 
-	local opts = {
-		-- on_attach = nil,
-		capabilities = capabilities,
-	}
-	local has_custom_opts, server_custom_opts = pcall(require, "user.lsp.settings." .. server)
-	if has_custom_opts then
+  local opts = {
+    -- on_attach = nil,
+    capabilities = capabilities,
+  }
+  local has_custom_opts, server_custom_opts = pcall(require, "user.lsp.settings." .. server)
+  if has_custom_opts then
     opts = vim.tbl_deep_extend("force", server_custom_opts, opts)
-	end
-	lspconfig[server].setup(opts)
+  end
+  lspconfig(server, opts)
+  vim.lsp.enable(server)
 end
 
 -- Customize LSP
