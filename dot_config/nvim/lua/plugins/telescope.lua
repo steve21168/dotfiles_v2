@@ -15,6 +15,23 @@ return {
     telescope.setup {
       defaults = {
         file_ignore_patterns = { "^.git/" },
+        vimgrep_arguments = {
+          "rg",
+          "--color=never",
+          "--no-heading",
+          "--with-filename",
+          "--line-number",
+          "--column",
+          "--smart-case",
+          "--hidden",
+          -- perf: skip huge/minified/binary content that stalls rg and the UI
+          "--max-columns=300",
+          "--max-columns-preview",
+          "--max-filesize=1M",
+          "--glob=!.git/",
+          "--glob=!*.min.js",
+          "--glob=!*.map",
+        },
         mappings = {
           i = {
             ["<C-h>"] = "which_key",
@@ -33,7 +50,8 @@ return {
       },
       pickers = {
         find_files = {
-          hidden = true
+          hidden = true,
+          -- find_command = { "rg", "--files", "--hidden", "--glob=!.git/", "--glob=!node_modules/" },
         }
       },
       extensions = {

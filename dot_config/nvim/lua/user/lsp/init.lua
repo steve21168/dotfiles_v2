@@ -35,8 +35,9 @@ local signs = {
   { name = "DiagnosticSignInfo", text = "" },
 }
 
-for _, sign in ipairs(signs) do
-  vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = "" })
+local sign_text = {}
+for i, severity in ipairs({ "ERROR", "WARN", "HINT", "INFO" }) do
+  sign_text[vim.diagnostic.severity[severity]] = signs[i].text
 end
 
 local config = {
@@ -44,7 +45,7 @@ local config = {
   virtual_text = false,
   -- show signs
   signs = {
-    active = signs,
+    text = sign_text,
   },
   update_in_insert = true,
   underline = true,

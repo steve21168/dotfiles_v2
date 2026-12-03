@@ -103,7 +103,17 @@ local normal_mappings = {
   { lhs = '<leader>at', rhs = ":CodeCompanionChat Toggle<CR>", desc = "Toggle code companion chat"},
   { lhs = '<leader>ap', rhs = ":CodeCompanion <CR>", desc = "Open code companion prompt"},
 
-  { lhs = '<F1>',  rhs = '<nop>', opts = {silent = true}}
+  { lhs = '<F1>',  rhs = '<nop>', opts = {silent = true}},
+
+  -- +SmartSplits
+  { lhs = '<C-h>', rhs = ":lua require('smart-splits').move_cursor_left()<CR>", desc = "Move to left split", opts = { silent = true } },
+  { lhs = '<C-j>', rhs = ":lua require('smart-splits').move_cursor_down()<CR>", desc = "Move to below split", opts = { silent = true } },
+  { lhs = '<C-k>', rhs = ":lua require('smart-splits').move_cursor_up()<CR>", desc = "Move to above split", opts = { silent = true } },
+  { lhs = '<C-l>', rhs = ":lua require('smart-splits').move_cursor_right()<CR>", desc = "Move to right split", opts = { silent = true } },
+  { lhs = '<M-h>', rhs = ":lua require('smart-splits').resize_left()<CR>", desc = "Resize split left", opts = { silent = true } },
+  { lhs = '<M-j>', rhs = ":lua require('smart-splits').resize_down()<CR>", desc = "Resize split down", opts = { silent = true } },
+  { lhs = '<M-k>', rhs = ":lua require('smart-splits').resize_up()<CR>", desc = "Resize split up", opts = { silent = true } },
+  { lhs = '<M-l>', rhs = ":lua require('smart-splits').resize_right()<CR>", desc = "Resize split right", opts = { silent = true } },
 }
 
 local visual_mappings = {
