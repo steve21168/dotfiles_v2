@@ -4,7 +4,18 @@ return {
   event = { "VeryLazy" },
   config = function()
     require'nvim-treesitter.configs'.setup {
-      ensure_installed = "all",
+      ensure_installed = {
+        -- your list
+        "ruby", "bash", "dockerfile", "python", "javascript", "typescript",
+        "tsx", "graphql", "go", "yaml", "json",
+        -- neovim itself (needed for config editing, help, and :InspectTree)
+        "lua", "vim", "vimdoc", "query",
+        -- markdown (also used for LSP hover / obsidian notes)
+        "markdown", "markdown_inline",
+        -- commonly useful companions
+        "html", "css", "jsonc", "gomod", "gosum", "embedded_template", -- erb
+        "regex", "diff", "gitcommit", "git_rebase", "toml", "sql",
+      },
       ignore_install = {},
       highlight = {
         enable = true,
