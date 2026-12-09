@@ -1,12 +1,7 @@
 -- Setup LSP
-require("mason").setup()
+require("mason").setup() -- keeps the :Mason UI for manual installs
 
 local servers = { "lua_ls", "solargraph" , "eslint", "ts_ls", "gopls", "marksman", "jsonls" }
-local mason_servers = { "lua_ls", "eslint", "ts_ls", "gopls", "marksman", "jsonls" }
-
-require("mason-lspconfig").setup {
-  ensure_installed = mason_servers
-}
 
 local lspconfig = vim.lsp.config
 
@@ -62,10 +57,5 @@ local config = {
 
 vim.diagnostic.config(config)
 
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
-  border = "rounded",
-})
-
-vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
-  border = "rounded",
-})
+-- Rounded borders for hover, signature help and other floating windows
+vim.o.winborder = "rounded"
