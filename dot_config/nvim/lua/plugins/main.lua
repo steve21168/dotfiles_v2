@@ -1,3 +1,8 @@
+-- Copilot writes one of these files after sign-in; if neither exists, treat the machine as not having Copilot
+local copilot_dir = vim.fn.expand("~/.config/github-copilot")
+local has_copilot = vim.fn.filereadable(copilot_dir .. "/apps.json") == 1
+  or vim.fn.filereadable(copilot_dir .. "/hosts.json") == 1
+
 return {
   { 'lewis6991/gitsigns.nvim', config = true },
 
@@ -158,6 +163,7 @@ return {
 
   {
     "zbirenbaum/copilot.lua",
+    enabled = has_copilot,
     cmd = "Copilot",
     event = "InsertEnter",
     opts = {
@@ -180,6 +186,7 @@ return {
 
   {
     "olimorris/codecompanion.nvim",
+    enabled = has_copilot, -- its adapters below all use copilot
     cmd = { 'CodeCompanion', 'CodeCompanionChat' },
     dependencies = {
       "nvim-lua/plenary.nvim",

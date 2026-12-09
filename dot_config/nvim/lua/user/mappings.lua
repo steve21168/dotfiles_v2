@@ -58,7 +58,7 @@ local normal_mappings = {
   { lhs = '<leader>id',  rhs = ":TermExec cmd=lazydocker direction=float<CR>", desc = "Lazydocker" },
 
   -- +LSP
-  { lhs = '<leader>li', rhs = ":LspInfo<CR>", desc = "LSP info" },
+  { lhs = '<leader>li', rhs = ":checkhealth vim.lsp<CR>", desc = "LSP info" },
   { lhs = '<leader>lI', rhs = ":Mason<CR>", desc = "Mason installer info" },
   { lhs = '<leader>ld', rhs = ":lua vim.lsp.buf.definition()<CR>", desc = "Definition" },
   { lhs = '<leader>lr', rhs = ":lua vim.lsp.buf.references()<CR>", desc = "References" },
@@ -68,7 +68,7 @@ local normal_mappings = {
   { lhs = '<leader>lm', rhs = ":lua vim.lsp.buf.implementation()<CR>", desc = "Implementation"},
   { lhs = '<leader>ls', rhs = ":lua vim.lsp.buf.signature_help()<CR>", desc = "Signature help" },
   { lhs = '<leader>ln', rhs = ":lua vim.lsp.buf.rename()<CR>", desc = "Rename" },
-  { lhs = '<leader>ll', rhs = ":LspLog<CR>", desc = "LspLog" },
+  { lhs = '<leader>ll', rhs = ":lua vim.cmd.tabnew(vim.lsp.log.get_filename())<CR>", desc = "LspLog" },
 
   { lhs = '<leader>r', rhs = ":Telescope resume<CR>", desc = "Resume telescope search" },
 
